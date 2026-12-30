@@ -1,0 +1,15 @@
+{
+  "name": "mailstest",
+  "description": "mailstest plugins for coding agents: wait for the email your app sends, read it and test it",
+  "owner": {
+    "name": "mailstest",
+    "url": "https://mailstest.com"
+  },
+  "plugins": [
+    {
+      "name": "mailstest",
+      "source": "./plugins/mailstest",
+      "description": "Wait for the email your app sends, read it and test it"
+    }
+  ]
+}
