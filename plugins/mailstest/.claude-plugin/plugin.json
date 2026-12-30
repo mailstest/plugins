@@ -1,6 +1,6 @@
 {
   "name": "mailstest",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Wait for the email your app sends, read it and test it",
   "author": {
     "name": "mailstest",

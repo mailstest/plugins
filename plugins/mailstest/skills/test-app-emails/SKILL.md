@@ -20,12 +20,19 @@ If the app does not send to mailstest yet, set that up first: https://docs.mails
 
 The key is in `MAILSTEST_API_KEY`, and the app's inbox id in `MAILSTEST_INBOX_ID`. Both are in `.env.mailstest`, beside the project's `package.json`. Never print the key, never read that file into the conversation, and never ask the person to paste the key.
 
-**No mailstest tools, or the server refuses with `401`.** The client started without the key, or the key is revoked. Ask the person to quit the client, load the file in the terminal and start the client there again. In Claude Code:
+**No mailstest tools, or the server refuses with `401`.** The client started without the key, or the key is revoked. Ask the person to quit the client, load the file in the terminal and start the client there again:
 
 ```sh
 set -a; . ./.env.mailstest; set +a
-claude --continue
 ```
+
+The command that starts it and keeps the conversation:
+
+- Claude Code: `claude --continue`
+- Codex: `codex resume --last`
+- Cursor in the terminal: `grok -c`
+
+The Cursor editor starts from that terminal too.
 
 If it still refuses, the key is revoked or unknown: the person issues a new one, as https://docs.mailstest.com/#api-key shows.
 
@@ -44,7 +51,7 @@ Go on with such a registration only if step 2 finds the app's inbox.
 
 Read the id alone with `printenv MAILSTEST_INBOX_ID`, then call `list_inboxes` and find the inbox with exactly that `id`.
 
-**Stop and ask the person when the id is not set, or no inbox in the list has it.** The key may belong to another workspace. Do not pick an inbox by its name, do not look for the email in another inbox, and read no mail until the person answers.
+**Stop and ask the person when the id is not set, or no inbox in the list has it.** The key may belong to another workspace, when it is written into a connection added by hand or the terminal has the wrong one loaded. Do not pick an inbox by its name, do not look for the email in another inbox, and read no mail until the person answers.
 
 If the inbox is `frozen`, no mail arrives there: tell the person.
 
