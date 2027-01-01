@@ -135,8 +135,11 @@ If you connected mailstest by hand before with a `grok` command, remove that
 connection: it wins over the plugin.
 
 ```sh
-grok mcp remove mailstest
+grok mcp remove mailstest --scope user
 ```
+
+Keep `--scope user` in it: without it, the command may remove the entry of a
+`.grok/config.toml` your team shares.
 
 ### Give it the key
 

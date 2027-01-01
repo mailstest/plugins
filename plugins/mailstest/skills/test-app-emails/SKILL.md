@@ -106,30 +106,30 @@ The fixture gives each test an address of its own:
 import { test as base } from '@playwright/test';
 import { mailstestFixtures } from '@mailstest/playwright/fixtures';
 
-export const test = base.extend(mailstestFixtures);
+export const test = base.extend(mailstestFixtures).extend({
+  mailstestConfig: {
+    baseUrl: process.env.MAILSTEST_BASE_URL!,
+    apiKey: process.env.MAILSTEST_API_KEY!,
+    inboxId: process.env.MAILSTEST_INBOX_ID!,
+  },
+});
 export { expect } from '@mailstest/playwright';
 ```
 
-The config reads the same `.env.mailstest`. Merge it into the project's own config if there is one:
+Keep `mailstestConfig` in this file. In `playwright.config.ts`, Playwright's JSON report would write it out, the API key included.
+
+The config loads the same `.env.mailstest`. Merge it into the project's own config if there is one:
 
 ```ts
 // playwright.config.ts
 import { existsSync } from 'node:fs';
 import { defineConfig } from '@playwright/test';
-import type { MailstestOptions } from '@mailstest/playwright/fixtures';
 
 // on your machine the values come from this file, in CI from its secrets
 if (existsSync('.env.mailstest')) process.loadEnvFile('.env.mailstest');
 
-export default defineConfig<MailstestOptions>({
+export default defineConfig({
   timeout: 60_000, // above the 30-second mail wait
-  use: {
-    mailstestConfig: {
-      baseUrl: process.env.MAILSTEST_BASE_URL!,
-      apiKey: process.env.MAILSTEST_API_KEY!,
-      inboxId: process.env.MAILSTEST_INBOX_ID!,
-    },
-  },
 });
 ```
 
